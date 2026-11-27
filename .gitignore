@@ -1,0 +1,11 @@
+﻿node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.backup
+*.bak
+*.before-*
+backup-before-jobs/
+
+*.background-backup
