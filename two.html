@@ -3,42 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#090d16">
-
-    <title>FILMS — Успешно</title>
-
+    <meta name="theme-color" content="#080b13">
+    <title>Telegram Premium</title>
     <link rel="stylesheet" href="two.css">
 </head>
 <body>
+<main class="screen">
+    <div class="light-particles">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+    </div>
 
-    <main class="screen">
-        <div class="light-particles">
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-        </div>
-        <div class="floating-glows">
-            <i></i><i></i><i></i><i></i>
+    <div class="floating-glows"><i></i><i></i><i></i><i></i></div>
+
+    <div class="purchase-content">
+        <header class="purchase-header">
+            <div class="crown">♛</div>
+            <h1>Telegram <span>Premium</span></h1>
+            <p>Открой больше возможностей</p>
+        </header>
+
+        <div class="premium-card">
+            <div class="telegram-logo">
+                <svg viewBox="0 0 100 100" aria-label="Telegram">
+                    <path d="M20 47 L78 24 Q83 22 80 31 L64 78 Q62 84 57 80 L41 66 L32 75 Q29 77 29 71 L31 57 L68 34 L38 51 Z" fill="white"/>
+                </svg>
+            </div>
+            <div class="premium-card-text">
+                <strong>Premium-подписка</strong>
+                <span>Больше скорости, возможностей и свободы</span>
+            </div>
+            <div class="premium-mark">✦</div>
         </div>
 
-        <div class="success-content">
-            <div class="success-icon">
-                ✓
+        <section class="plans">
+            <div class="section-heading">
+                <h2>Выберите период</h2>
+                <span>Ваш Premium</span>
             </div>
 
-            <p>Всё готово. Можешь продолжить.</p>
+            <button class="plan-option selected" data-plan="1 месяц" type="button">
+                <span class="plan-radio"></span>
+                <span class="plan-info">
+                    <strong>1 месяц</strong>
+                    <small>Попробовать Premium</small>
+                </span>
+                <span class="plan-price">1 мес.</span>
+            </button>
 
-            <a class="connect-button" href="https://w2g.tv/ru/">
-                <span class="button-icon">▶</span>
-                <span>Продолжить</span>
-                <span class="button-arrow">↗</span>
-            </a>
+            <button class="plan-option" data-plan="3 месяца" type="button">
+                <span class="plan-radio"></span>
+                <span class="plan-info">
+                    <strong>3 месяца</strong>
+                    <small>Для регулярного использования</small>
+                </span>
+                <span class="plan-price">3 мес.</span>
+            </button>
+
+            <button class="plan-option" data-plan="12 месяцев" type="button">
+                <span class="plan-radio"></span>
+                <span class="plan-info">
+                    <strong>12 месяцев</strong>
+                    <small>Максимум возможностей</small>
+                </span>
+                <span class="plan-price">12 мес.</span>
+                <span class="popular-label">ВЫГОДНО</span>
+            </button>
+        </section>
+
+        <button class="purchase-button" id="purchaseButton" type="button">
+            <span>Продолжить</span>
+            <span class="button-arrow">›</span>
+        </button>
+
+        <div class="demo-note" id="demoNote">
+            <span>✦</span> Telegram · Premium
         </div>
 
-    </main>
+        <footer class="purchase-footer">
+            <span>✧ Безопасно</span>
+            <span>✧ Удобно</span>
+            <span>✧ Быстро</span>
+        </footer>
+    </div>
 
+    <div class="demo-message" id="demoMessage">
+        <div class="demo-message-card">
+            <div class="demo-message-icon">✓</div>
+            <h2>Отличный выбор!</h2>
+            <p id="selectedPlanText">Вы выбрали Premium на 1 месяц</p>
+            <span>Это демонстрационный экран. Оплата не подключена.</span>
+            <button id="closeMessage" type="button">Понятно</button>
+        </div>
+    </div>
+</main>
+
+<script>
+    const plans = document.querySelectorAll(".plan-option");
+    const purchaseButton = document.getElementById("purchaseButton");
+    const demoMessage = document.getElementById("demoMessage");
+    const selectedPlanText = document.getElementById("selectedPlanText");
+    const closeMessage = document.getElementById("closeMessage");
+
+    let selectedPlan = "1 месяц";
+
+    plans.forEach((plan) => {
+        plan.addEventListener("click", () => {
+            plans.forEach((item) => item.classList.remove("selected"));
+            plan.classList.add("selected");
+            selectedPlan = plan.dataset.plan;
+        });
+    });
+
+    purchaseButton.addEventListener("click", () => {
+        window.location.href = "https://web.telegram.org";
+    });
+
+    closeMessage.addEventListener("click", () => {
+        demoMessage.classList.remove("visible");
+    });
+</script>
 </body>
 </html>
-
 
